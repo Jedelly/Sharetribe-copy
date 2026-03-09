@@ -82,7 +82,9 @@ import {
   handleNavigateToRequestQuotePage,
   handleSubmit,
   priceForSchemaMaybe,
+    handleToggleFavorites,
 } from './ListingPage.shared';
+import { updateProfile } from '../ProfileSettingsPage/ProfileSettingsPage.duck';
 import ActionBarMaybe from './ActionBarMaybe';
 import SectionTextMaybe from './SectionTextMaybe';
 import SectionReviews from './SectionReviews';
@@ -129,6 +131,7 @@ export const ListingPageComponent = props => {
     config,
     routeConfiguration,
     showOwnListingsOnly,
+     onUpdateFavorites,
     ...restOfProps
   } = props;
 
@@ -324,7 +327,12 @@ export const ListingPageComponent = props => {
   const availabilityMaybe = schemaAvailability ? { availability: schemaAvailability } : {};
   const noIndexMaybe =
     currentListing.attributes.state === LISTING_STATE_CLOSED ? { noIndex: true } : {};
-
+const onToggleFavorites = handleToggleFavorites({
+  ...commonParams,
+  currentUser,
+  onUpdateFavorites,
+  location,
+});
   return (
     <Page
       title={schemaTitle}
@@ -431,6 +439,8 @@ export const ListingPageComponent = props => {
               })}
               listing={currentListing}
               isOwnListing={isOwnListing}
+               currentUser={currentUser}
+              onToggleFavorites={onToggleFavorites}
               onSubmit={handleOrderSubmit}
               authorLink={
                 <NamedLink
@@ -608,6 +618,7 @@ const mapStateToProps = state => {
 };
 
 const mapDispatchToProps = dispatch => ({
+   onUpdateFavorites: (payload) => dispatch(updateProfile(payload)),
   onManageDisableScrolling: (componentId, disableScrolling) =>
     dispatch(manageDisableScrolling(componentId, disableScrolling)),
   callSetInitialValues: (setInitialValues, values, saveToSessionStorage) =>

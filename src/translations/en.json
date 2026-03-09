@@ -1395,5 +1395,13 @@
   "UserNav.accountSettings": "Account settings",
   "UserNav.profileSettings": "Profile settings",
   "UserNav.screenreader.userNav": "User profile navigation",
-  "UserNav.yourListings": "Your listings"
+  "UserNav.yourListings": "Your listings",
+  "FavoriteListingsPage.loadingFavoriteListings": "Loading listings…",
+  "FavoriteListingsPage.noResults": "You haven't listed any bikes.",
+  "FavoriteListingsPage.queryError": "Query failed. Please try again.",
+  "FavoriteListingsPage.title": "View your favorite bikes",
+  "FavoriteListingsPage.youHaveListings": "You have {count} favorite {count, plural, one {listing} other {listings}}",
+  "OrderPanel.addFavoriteButton":"Add to favorites",
+  "OrderPanel.unfavoriteButton":"Unfavorite",
+  "UserNav.favoriteListings": "Favorite bikes"
 }
