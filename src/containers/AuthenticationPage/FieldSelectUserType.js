@@ -41,7 +41,7 @@ const FieldSelectUserType = props => {
   return hasMultipleUserTypes && !hasExistingUserType ? (
     <>
       <FieldSelect
-        id={name}
+        id={name} //if id == student, then it should prompt the other question, is this html??
         name={name}
         className={classes}
         label={intl.formatMessage({ id: 'FieldSelectUserType.label' })}

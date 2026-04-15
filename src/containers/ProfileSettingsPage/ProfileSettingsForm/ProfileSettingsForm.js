@@ -390,6 +390,83 @@ class ProfileSettingsFormComponent extends Component {
                   <FormattedMessage id="ProfileSettingsForm.bioInfo" values={{ marketplaceName }} />
                 </p>
               </div>
+              <div className={css.sectionContainer}>
+  <H4 as="h2" className={css.sectionTitle}>
+    Subjects &amp; Expertise
+  </H4>
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="subjects"
+    name="subjects"
+    label="Subjects"
+    placeholder="e.g. Math, English, Cooking, Knitting"
+  />
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="levelsTaught"
+    name="levelsTaught"
+    label="Levels Taught"
+    placeholder="e.g. Elementary, High School, Adult"
+  />
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="yearsOfExperience"
+    name="yearsOfExperience"
+    label="Years of Experience"
+    placeholder="e.g. 5"
+  />
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="teachingFormat"
+    name="teachingFormat"
+    label="Teaching Format"
+    placeholder="e.g. 1:1, Group, Online"
+  />
+  <p className={css.extraInfo}>These fields are required.</p>
+</div>
+
+<div className={css.sectionContainer}>
+  <H4 as="h2" className={css.sectionTitle}>
+    Education
+  </H4>
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="degrees"
+    name="degrees"
+    label="Degrees"
+    placeholder="e.g. B.A. Education, M.S. Mathematics"
+  />
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="institutions"
+    name="institutions"
+    label="Institutions"
+    placeholder="e.g. University of Minnesota"
+  />
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="graduationYear"
+    name="graduationYear"
+    label="Graduation Year"
+    placeholder="e.g. 2018"
+  />
+  <FieldTextInput
+    className={css.row}
+    type="text"
+    id="major"
+    name="major"
+    label="Major"
+    placeholder="e.g. Mathematics"
+  />
+  <p className={css.extraInfo}>These fields are required.</p>
+</div>
               <div className={classNames(css.sectionContainer, css.lastSection)}>
                 {userFieldProps.map(({ key, ...fieldProps }) => (
                   <CustomExtendedDataField key={key} {...fieldProps} formId={formId} />

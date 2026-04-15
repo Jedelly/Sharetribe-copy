@@ -8,6 +8,10 @@ import { connect } from 'react-redux';
 import { camelize } from '../../util/string';
 import { propTypes } from '../../util/types';
 
+import SectionCategoryCards from '../PageBuilder/SectionBuilder/SectionCategoryCards/SectionCategoryCards';
+import SectionFeatureHighlight from '../PageBuilder/SectionBuilder/SectionFeatureHighlight/SectionFeatureHighlight';
+import SectionHeroCustom from '../PageBuilder/SectionBuilder/SectionHeroCustom/SectionHeroCustom';
+
 import FallbackPage from './FallbackPage';
 import { ASSET_NAME } from './LandingPage.duck';
 
@@ -18,12 +22,33 @@ const PageBuilder = loadable(() =>
 export const LandingPageComponent = props => {
   const { pageAssetsData, inProgress, error } = props;
 
+  const originalData = pageAssetsData?.[camelize(ASSET_NAME)]?.data;
+
+  const modifiedData = originalData
+    ? {
+        ...originalData,
+        sections: [
+          { sectionType: 'heroCustom', sectionId: 'hero-custom' },
+          { sectionType: 'categoryCards', sectionId: 'browse-categories' },
+          { sectionType: 'featureHighlight', sectionId: 'feature-highlight' },
+          ...(originalData.sections?.slice(1) || []),
+        ],
+      }
+    : null;
+
   return (
     <PageBuilder
-      pageAssetsData={pageAssetsData?.[camelize(ASSET_NAME)]?.data}
+      pageAssetsData={modifiedData}
       inProgress={inProgress}
       error={error}
       fallbackPage={<FallbackPage error={error} />}
+      options={{
+        sectionComponents: {
+          heroCustom: { component: SectionHeroCustom },
+          categoryCards: { component: SectionCategoryCards },
+          featureHighlight: { component: SectionFeatureHighlight },
+        },
+      }}
     />
   );
 };
@@ -39,12 +64,6 @@ const mapStateToProps = state => {
   return { pageAssetsData, inProgress, error };
 };
 
-// Note: it is important that the withRouter HOC is **outside** the
-// connect HOC, otherwise React Router won't rerender any Route
-// components since connect implements a shouldComponentUpdate
-// lifecycle hook.
-//
-// See: https://github.com/ReactTraining/react-router/issues/4671
 const LandingPage = compose(connect(mapStateToProps))(LandingPageComponent);
 
 export default LandingPage;

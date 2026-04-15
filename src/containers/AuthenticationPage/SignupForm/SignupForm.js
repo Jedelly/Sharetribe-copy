@@ -207,7 +207,7 @@ const SignupFormComponent = props => (
             </div>
           ) : null}
 
-          {showCustomUserFields ? (
+          {showCustomUserFields ? ( //so i can edit this and change what happens here???
             <div className={css.customFields}>
               {userFieldProps.map(({ key, ...fieldProps }) => (
                 <CustomExtendedDataField key={key} {...fieldProps} formId={formId} />

@@ -88,22 +88,35 @@ export const ProfileSettingsPageComponent = props => {
   const publicUserFields = userFields.filter(uf => uf.scope === 'public');
 
   const handleSubmit = (values, userType) => {
-    const { firstName, lastName, displayName, bio: rawBio, ...rest } = values;
+    const { firstName, lastName, displayName, subject, bio: rawBio,
+  subjects, levelsTaught, yearsOfExperience, teachingFormat,
+  degrees, institutions, graduationYear, major,
+  ...rest } = values;
 
     const displayNameMaybe = displayName
       ? { displayName: displayName.trim() }
       : { displayName: null };
-
+    
     // Ensure that the optional bio is a string
     const bio = rawBio || '';
+
 
     const profile = {
       firstName: firstName.trim(),
       lastName: lastName.trim(),
       ...displayNameMaybe,
+      subject,
       bio,
       publicData: {
-        ...pickUserFieldsData(rest, 'public', userType, userFields),
+         ...pickUserFieldsData(rest, 'public', userType, userFields),
+        subjects,
+        levelsTaught,
+        yearsOfExperience,
+        teachingFormat,
+        degrees,
+        institutions,
+        graduationYear,
+        major,
       },
     };
     const uploadedImage = props.image;
@@ -118,7 +131,7 @@ export const ProfileSettingsPageComponent = props => {
   };
 
   const user = ensureCurrentUser(currentUser);
-  const { firstName, lastName, displayName, bio, publicData } = user?.attributes.profile;
+  const { firstName, lastName, displayName, subject, bio, publicData } = user?.attributes.profile;
   // I.e. the status is active, not pending-approval or banned
   const isUnauthorizedUser = currentUser && !isUserAuthorized(currentUser);
 
@@ -138,9 +151,18 @@ export const ProfileSettingsPageComponent = props => {
         firstName,
         lastName,
         ...displayNameMaybe,
+        subject,
         bio,
         profileImage: user.profileImage,
-        ...initialValuesForUserFields(publicData, 'public', userType, userFields),
+       subjects: publicData?.subjects,
+  levelsTaught: publicData?.levelsTaught,
+  yearsOfExperience: publicData?.yearsOfExperience,
+  teachingFormat: publicData?.teachingFormat,
+  degrees: publicData?.degrees,
+  institutions: publicData?.institutions,
+  graduationYear: publicData?.graduationYear,
+  major: publicData?.major,
+  ...initialValuesForUserFields(publicData, 'public', userType, userFields),
       }}
       profileImage={profileImage}
       onImageUpload={e => onImageUploadHandler(e, onImageUpload)}

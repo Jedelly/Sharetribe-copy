@@ -34,24 +34,37 @@ const UserNav = props => {
     : [];
 
   const tabs = [
-    ...manageListingsTabMaybe,
-    {
-      text: <FormattedMessage id="UserNav.profileSettings" />,
-      selected: currentPage === 'ProfileSettingsPage',
-      disabled: false,
-      linkProps: {
-        name: 'ProfileSettingsPage',
-      },
+  {
+    text: <FormattedMessage id="UserNav.yourListings" />,
+    selected: currentPage === 'ManageListingsPage',
+    linkProps: {
+      name: 'ManageListingsPage',
     },
-    {
-      text: <FormattedMessage id="UserNav.accountSettings" />,
-      selected: ACCOUNT_SETTINGS_PAGES.includes(currentPage),
-      disabled: false,
-      linkProps: {
-        name: 'ContactDetailsPage',
-      },
+  },
+  {
+    text: <FormattedMessage id="UserNav.favoriteListings" />,
+    selected: currentPage === 'FavoriteListingsPage',
+    linkProps: {
+      name: 'FavoriteListingsPage',
     },
-  ];
+  },
+  {
+    text: <FormattedMessage id="UserNav.profileSettings" />,
+    selected: currentPage === 'ProfileSettingsPage',
+    disabled: false,
+    linkProps: {
+      name: 'ProfileSettingsPage',
+    },
+  },
+  {
+    text: <FormattedMessage id="UserNav.accountSettings" />,
+    selected: ACCOUNT_SETTINGS_PAGES.includes(currentPage),
+    disabled: false,
+    linkProps: {
+      name: 'ContactDetailsPage',
+    },
+  },
+];
 
   return (
     <LinkTabNavHorizontal

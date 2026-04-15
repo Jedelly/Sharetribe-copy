@@ -37,7 +37,7 @@ import {
 } from '../../components';
 
 import TopbarContainer from '../../containers/TopbarContainer/TopbarContainer';
-import FooterContainer from '../../containers/FooterContainer/FooterContainer';
+
 
 import TermsAndConditions from './TermsAndConditions/TermsAndConditions';
 import ConfirmSignupForm from './ConfirmSignupForm/ConfirmSignupForm';
@@ -267,7 +267,14 @@ export const AuthenticationForms = props => {
   })} & ${intl.formatMessage({ id: 'AuthenticationPage.loginLinkText' })}`;
 
   return (
-    <div className={css.content}>
+  <div className={css.authPanel}>
+    <div className={css.leftPanel}>
+      <span className={css.brandName}></span>
+      <p className={css.brandTagline}>Find the right tutor. Become the right tutor.</p>
+      <p className={css.brandSub}>Join a community of learners and educators. Get started in minutes.</p>
+    </div>
+        <div className={css.rightPanel}>
+      <div className={css.content}>
       <LinkTabNavHorizontal className={css.tabs} tabs={tabs} ariaLabel={ariaLabel} />
       {loginOrSignupError}
 
@@ -292,8 +299,10 @@ export const AuthenticationForms = props => {
         {...fromMaybe}
         {...userTypeMaybe}
       />
+   </div>
     </div>
-  );
+  </div>
+);
 };
 
 // Form for confirming information from IdP (e.g. Facebook)
@@ -472,7 +481,7 @@ const BlankPage = props => {
     >
       <LayoutSingleColumn
         topbar={<TopbarContainer className={topbarClasses} />}
-        footer={<FooterContainer />}
+
       >
         <div className={css.spinnerContainer}>
           <IconSpinner />
@@ -648,16 +657,10 @@ export const AuthenticationPageComponent = props => {
       <LayoutSingleColumn
         mainColumnClassName={css.layoutWrapperMain}
         topbar={<TopbarContainer className={topbarClasses} />}
-        footer={<FooterContainer />}
+       
       >
-        <ResponsiveBackgroundImageContainer
-          className={css.root}
-          childrenWrapperClassName={css.contentContainer}
-          as="section"
-          image={config.branding.brandImage}
-          sizes="100%"
-          useOverlay
-        >
+        <div className={css.contentContainer}>
+
           {showEmailVerification ? (
             <EmailVerificationInfo
               name={user.attributes.profile.firstName}
@@ -691,7 +694,7 @@ export const AuthenticationPageComponent = props => {
               }
             />
           )}
-        </ResponsiveBackgroundImageContainer>
+        </div>
       </LayoutSingleColumn>
       <Modal
         id="AuthenticationPage.tos"
